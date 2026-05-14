@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1a202c; /* Deep Slate/Charcoal */
+  --color-primary-dark: #111827; /* Darker Slate */
+  --color-primary-light: #4a5568; /* Lighter Slate */
+  --color-secondary: #F9F9F6; /* Premium Bone White */
+  --color-accent: #B89052; /* Elegant Gold */
+  --color-dark: #0f172a; 
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-dark bg-secondary font-sans antialiased;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-6 py-3 rounded-full font-semibold transition-all duration-300 transform active:scale-95 text-sm tracking-wide;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark shadow-lg hover:shadow-2xl hover:-translate-y-0.5;
+  }
+  .btn-accent {
+    @apply bg-accent text-white hover:bg-[#a37e46] shadow-lg hover:shadow-accent/30;
+  }
+  .btn-outline {
+    @apply border border-primary/30 text-primary hover:border-primary hover:bg-transparent backdrop-blur-sm;
+  }
+  .section-padding {
+    @apply py-24 px-6 max-w-7xl mx-auto;
+  }
+  .heading-xl {
+    @apply font-serif text-4xl md:text-5xl lg:text-7xl font-semibold leading-tight text-primary-dark;
+  }
+  .heading-lg {
+    @apply font-serif text-3xl md:text-4xl lg:text-5xl font-semibold mb-6 text-primary-dark tracking-tight;
+  }
+  .text-muted {
+    @apply text-gray-500 font-light leading-relaxed;
+  }
+}
+
+/* Custom animations if needed beyond Framer Motion */
+.glass {
+  background: rgba(249, 249, 246, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
